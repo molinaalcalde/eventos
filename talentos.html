@@ -2,7 +2,7 @@
 <html class="dark" lang="es">
 <head>
 <meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <title>Catálogo de Talentos | MAR Entertainment Group — Punta Cana</title>
 <meta content="Catálogo completo de shows y talentos para eventos en Punta Cana: fuego, acrobacias aéreas, danza, música en vivo, hora loca y más. MAR Entertainment Group." name="description"/>
 <meta name="author" content="MAR Entertainment Group"/>
@@ -721,10 +721,14 @@ body::before {
    RESPONSIVE
    ══════════════════════════════════════════════════ */
 @media (max-width: 768px) {
-  .hero { padding: 150px 1.25rem 60px; }
+  .hero { padding: 140px 1.25rem 48px; }
   .hero-title { font-size: clamp(2.2rem, 10vw, 3rem); }
   .hero-orb { width: 500px; height: 500px; }
-  .catalog-section { padding: 20px 1rem 100px; }
+  .hero-sub { font-size: 0.95rem; }
+  .hero-counter { font-size: 0.8rem; padding: 8px 18px; }
+  .hero-tip { font-size: 0.75rem; padding: 10px 16px; }
+  .hero-divider { margin: 1rem auto; }
+  .catalog-section { padding: 20px 1rem 120px; }
   .talent-grid { gap: 16px; }
   .pill { font-size: 0.75rem; padding: 7px 14px; }
   .card-name { font-size: 1rem; }
@@ -733,12 +737,37 @@ body::before {
   .modal-image, .modal-image-placeholder { border-radius: 0; }
   .modal-body { padding: 24px 20px 32px; }
   .modal-ctas { flex-direction: column; }
-  .modal-cta, .modal-cta-secondary { width: 100%; justify-content: center; }
+  .modal-cta, .modal-cta-secondary, .modal-cta-cart { width: 100%; justify-content: center; }
+  .modal-name { font-size: 1.4rem; }
+  .modal-desc { font-size: 0.875rem; margin-bottom: 20px; }
+  .modal-top-row { margin-bottom: 12px; }
   .grid-header { margin-bottom: 20px; }
+  /* Card select button bigger for touch */
+  .card-select-btn { width: 42px; height: 42px; font-size: 1.4rem; top: 48px; }
+  /* Filter bar: more padding on mobile for better scroll feel */
+  .filter-wrap { padding: 12px 0; }
+  .filter-scroll { gap: 6px; }
+  /* No hover effects on mobile — use active states */
+  .talent-card:hover { transform: none; box-shadow: none; }
+  .talent-card:active { transform: scale(0.98); }
+  .talent-card:hover::after { border-color: transparent; box-shadow: none; }
+  .talent-card.selected::after { border-color: #FA257E !important; box-shadow: 0 0 24px rgba(250,37,126,0.35) !important; }
+  .talent-card:hover .card-img { transform: none; }
+  .talent-card:hover .card-hover-cta { opacity: 0; }
+  /* Modal close button bigger for touch */
+  .modal-close { width: 48px; height: 48px; font-size: 1.5rem; top: 12px; right: 12px; }
+  /* Modal bottom safe area for iPhones */
+  .modal-body { padding-bottom: calc(32px + env(safe-area-inset-bottom, 0px)); }
+  .modal-card { -webkit-overflow-scrolling: touch; }
+  /* Smooth overscroll */
+  .modal-card { overscroll-behavior: contain; }
 }
 @media (max-width: 560px) {
   .talent-grid { grid-template-columns: 1fr; }
-  .card-visual { aspect-ratio: 4/5; }
+  .card-visual { aspect-ratio: 3/4; }
+  .hero { padding: 130px 1rem 40px; }
+  .hero-tip { flex-direction: column; text-align: center; gap: 8px; }
+  .catalog-section { padding: 16px 0.75rem 120px; }
 }
 
 /* ══════════════════════════════════════════════════
@@ -778,17 +807,19 @@ body::before {
 .cart-bar {
   position: fixed; bottom: 0; left: 0; right: 0;
   z-index: 150;
-  background: rgba(17,17,22,0.88);
+  background: rgba(17,17,22,0.92);
   backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
   border-top: 1px solid rgba(255,255,255,0.08);
   padding: 14px clamp(1rem, 4vw, 2rem);
-  display: flex; align-items: center; gap: 16px;
+  display: flex; flex-direction: column; gap: 10px;
   transform: translateY(100%);
   transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-  max-height: 160px;
 }
 .cart-bar.visible {
   transform: translateY(0);
+}
+.cart-bar-top {
+  display: flex; align-items: center; justify-content: space-between; width: 100%;
 }
 .cart-count {
   flex-shrink: 0;
@@ -888,15 +919,21 @@ body.cart-open .floating-wa { bottom: 100px; transition: bottom 0.4s cubic-bezie
 
 @media (max-width: 768px) {
   .cart-bar {
-    flex-wrap: wrap;
+    flex-direction: column;
     gap: 10px;
-    padding: 12px 16px;
-    max-height: 200px;
+    padding: 14px 16px calc(14px + env(safe-area-inset-bottom, 0px));
+    max-height: none;
   }
-  .cart-count { width: auto; }
-  .cart-pills-wrap { order: 3; width: 100%; }
-  .cart-actions { margin-left: auto; }
-  .cart-send { padding: 10px 18px; font-size: 0.75rem; }
+  .cart-bar-top {
+    display: flex; align-items: center; justify-content: space-between; width: 100%;
+  }
+  .cart-count { width: auto; font-size: 0.8rem; }
+  .cart-pills-wrap { width: 100%; padding: 2px 0; }
+  .cart-actions { width: 100%; justify-content: space-between; }
+  .cart-clear { font-size: 0.75rem; }
+  .cart-send { flex: 1; padding: 13px 18px; font-size: 0.85rem; justify-content: center; border-radius: 12px; }
+  /* Floating WA adjust for cart + safe area */
+  body.cart-open .floating-wa { bottom: 160px; }
 }
 
 /* ══════════════════════════════════════════════════
@@ -1002,8 +1039,20 @@ body.cart-open .floating-wa { bottom: 100px; transition: bottom 0.4s cubic-bezie
 .season-cta svg { transition: transform 0.2s; }
 .season-card:hover .season-cta svg { transform: translateX(3px); }
 @media (max-width: 768px) {
-  .season-card { width: 180px; padding: 18px 16px; }
-  .season-icon { font-size: 1.5rem; }
+  .seasons-section { padding: 0 0 20px; }
+  .seasons-header { margin-bottom: 14px; }
+  .seasons-title { font-size: 0.9rem; }
+  .season-card { width: 170px; padding: 18px 16px; }
+  .season-icon { font-size: 1.5rem; margin-bottom: 10px; }
+  .season-name { font-size: 0.8rem; }
+  .season-desc { font-size: 0.7rem; -webkit-line-clamp: 2; }
+  .season-cta { margin-top: 10px; font-size: 0.68rem; }
+  /* No hover on mobile — use active */
+  .season-card:hover { transform: none; box-shadow: none; border-color: rgba(255,255,255,0.06); }
+  .season-card:active { transform: scale(0.97); }
+  .season-card:hover .season-card-bg { opacity: 0.5; }
+  .season-card:active .season-card-bg { opacity: 0.75; }
+  .season-card:hover .season-cta { color: rgba(255,255,255,0.3); }
 }
 
 /* ══════════════════════════════════════════════════
@@ -1165,12 +1214,17 @@ body.cart-open .floating-wa { bottom: 100px; transition: bottom 0.4s cubic-bezie
 
 <!-- Cart Bar — Arma tu Evento -->
 <div class="cart-bar" id="cartBar">
-  <div class="cart-count"><span id="cartCount">0</span> talento(s) seleccionado(s)</div>
-  <div class="cart-pills-wrap" id="cartPills"></div>
-  <div class="cart-actions">
-    <button class="cart-clear" onclick="clearCart()">Limpiar selección</button>
-    <button class="cart-send" onclick="sendCartWhatsApp()">Cotizar paquete <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
+  <div class="cart-bar-top">
+    <div class="cart-count"><span id="cartCount">0</span> talento(s)</div>
+    <div class="cart-actions">
+      <button class="cart-clear" onclick="clearCart()">Limpiar</button>
+      <button class="cart-send" onclick="sendCartWhatsApp()">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2 22l4.832-1.438A9.955 9.955 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 12 2zm0 18a7.96 7.96 0 01-4.106-1.138L7.5 18.638l-2.164.643.643-2.164-.224-.394A7.96 7.96 0 014 12c0-4.411 3.589-8 8-8s8 3.589 8 8-3.589 8-8 8z"/></svg>
+        Cotizar paquete
+      </button>
+    </div>
   </div>
+  <div class="cart-pills-wrap" id="cartPills"></div>
 </div>
 
 <!-- Footer -->
