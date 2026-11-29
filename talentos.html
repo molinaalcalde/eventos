@@ -898,6 +898,183 @@ body.cart-open .floating-wa { bottom: 100px; transition: bottom 0.4s cubic-bezie
   .cart-actions { margin-left: auto; }
   .cart-send { padding: 10px 18px; font-size: 0.75rem; }
 }
+
+/* ══════════════════════════════════════════════════
+   SEASONS SECTION
+   ══════════════════════════════════════════════════ */
+.seasons-section {
+  position: relative; z-index: 1;
+  padding: 0 0 28px;
+}
+.seasons-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 clamp(1rem, 4vw, 3rem);
+  margin-bottom: 18px;
+}
+.seasons-title {
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  font-size: 1rem;
+  color: rgba(255,255,255,0.6);
+  display: flex; align-items: center; gap: 10px;
+}
+.seasons-title-dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: #FBBF24;
+  animation: counterPulse 2s ease-in-out infinite;
+}
+.seasons-scroll {
+  display: flex; gap: 14px;
+  overflow-x: auto; -webkit-overflow-scrolling: touch;
+  padding: 0 clamp(1rem, 4vw, 3rem) 10px;
+  scrollbar-width: none;
+  scroll-snap-type: x mandatory;
+}
+.seasons-scroll::-webkit-scrollbar { display: none; }
+.season-card {
+  flex-shrink: 0;
+  width: 200px;
+  padding: 22px 18px;
+  border-radius: 16px;
+  border: 1px solid rgba(255,255,255,0.06);
+  cursor: pointer;
+  transition: transform 0.35s cubic-bezier(0.16,1,0.3,1), border-color 0.3s, box-shadow 0.3s;
+  scroll-snap-align: start;
+  position: relative;
+  overflow: hidden;
+  background: rgba(17,17,22,0.6);
+}
+.season-card-bg {
+  position: absolute; inset: 0;
+  opacity: 0.5;
+  transition: opacity 0.4s;
+  pointer-events: none;
+}
+.season-card:hover {
+  transform: translateY(-5px) scale(1.02);
+  border-color: rgba(255,255,255,0.12);
+  box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+}
+.season-card:hover .season-card-bg { opacity: 0.75; }
+.season-icon {
+  position: relative;
+  font-size: 1.8rem;
+  margin-bottom: 12px;
+  filter: drop-shadow(0 2px 8px rgba(0,0,0,0.3));
+}
+.season-name {
+  position: relative;
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  font-size: 0.875rem;
+  color: #fff;
+  margin-bottom: 4px;
+  line-height: 1.2;
+}
+.season-months {
+  position: relative;
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: rgba(255,255,255,0.35);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 10px;
+}
+.season-desc {
+  position: relative;
+  font-size: 0.72rem;
+  color: rgba(255,255,255,0.4);
+  line-height: 1.5;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.season-cta {
+  position: relative;
+  display: flex; align-items: center; gap: 5px;
+  margin-top: 14px;
+  font-size: 0.7rem; font-weight: 600;
+  color: rgba(255,255,255,0.3);
+  transition: color 0.2s;
+}
+.season-card:hover .season-cta { color: #FA257E; }
+.season-cta svg { transition: transform 0.2s; }
+.season-card:hover .season-cta svg { transform: translateX(3px); }
+@media (max-width: 768px) {
+  .season-card { width: 180px; padding: 18px 16px; }
+  .season-icon { font-size: 1.5rem; }
+}
+
+/* ══════════════════════════════════════════════════
+   IMPROVED ADD-TO-CART ANIMATION
+   ══════════════════════════════════════════════════ */
+@keyframes addPop {
+  0% { transform: scale(1); }
+  25% { transform: scale(1.25); }
+  50% { transform: scale(0.92); }
+  100% { transform: scale(1.1); }
+}
+@keyframes addRipple {
+  0% { box-shadow: 0 0 0 0 rgba(250,37,126,0.5); }
+  100% { box-shadow: 0 0 0 16px rgba(250,37,126,0); }
+}
+@keyframes checkDraw {
+  0% { stroke-dashoffset: 24; }
+  100% { stroke-dashoffset: 0; }
+}
+.card-select-btn.just-added {
+  animation: addPop 0.45s cubic-bezier(0.16, 1, 0.3, 1), addRipple 0.6s ease-out;
+}
+.card-select-btn.selected .check-icon {
+  stroke-dasharray: 24;
+  stroke-dashoffset: 0;
+  animation: checkDraw 0.35s ease-out;
+}
+
+/* Modal cart button improved */
+.modal-cta-cart {
+  position: relative;
+  overflow: hidden;
+}
+.modal-cta-cart .icon-check { display: none; }
+.modal-cta-cart.in-cart .icon-plus { display: none; }
+.modal-cta-cart.in-cart .icon-check {
+  display: block;
+  color: #FA257E;
+}
+.modal-cta-cart.in-cart .icon-check path {
+  stroke-dasharray: 24;
+  animation: checkDraw 0.4s ease-out;
+}
+@keyframes modalCartPop {
+  0% { transform: scale(1); }
+  30% { transform: scale(1.06); }
+  60% { transform: scale(0.97); }
+  100% { transform: scale(1); }
+}
+.modal-cta-cart.just-toggled {
+  animation: modalCartPop 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Cart bar pill entrance */
+@keyframes pillSlideIn {
+  0% { opacity: 0; transform: translateY(8px) scale(0.9); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+.cart-pill {
+  animation: pillSlideIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Cart counter bounce */
+@keyframes counterBounce {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.3); }
+  100% { transform: scale(1); }
+}
+.cart-count-bounce {
+  animation: counterBounce 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
 </style>
 </head>
 <body>
@@ -931,6 +1108,14 @@ body.cart-open .floating-wa { bottom: 100px; transition: bottom 0.4s cubic-bezie
   </div>
 </section>
 
+<!-- Seasons -->
+<section class="seasons-section" id="seasonsSection">
+  <div class="seasons-header">
+    <div class="seasons-title"><span class="seasons-title-dot"></span> Eventos por temporada</div>
+  </div>
+  <div class="seasons-scroll" id="seasonsScroll"></div>
+</section>
+
 <!-- Category Filter -->
 <div class="filter-wrap" id="filterBar">
   <div class="filter-scroll" id="filterScroll">
@@ -958,19 +1143,14 @@ body.cart-open .floating-wa { bottom: 100px; transition: bottom 0.4s cubic-bezie
       </div>
       <h2 id="modalName" class="modal-name"></h2>
       <p id="modalDesc" class="modal-desc"></p>
-      <div class="modal-price-block">
-        <div>
-          <div class="modal-price-label">Inversión</div>
-          <div class="modal-price-value" id="modalPriceLarge"></div>
-        </div>
-      </div>
       <div class="modal-ctas">
         <a id="modalCta" class="modal-cta" href="#" target="_blank" rel="noopener">
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2 22l4.832-1.438A9.955 9.955 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 12 2zm0 18a7.96 7.96 0 01-4.106-1.138L7.5 18.638l-2.164.643.643-2.164-.224-.394A7.96 7.96 0 014 12c0-4.411 3.589-8 8-8s8 3.589 8 8-3.589 8-8 8z"/></svg>
-          Solicitar este talento
+          Cotizar
         </a>
         <button class="modal-cta-cart" id="modalCtaCart">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+          <svg class="icon-plus" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+          <svg class="icon-check" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
           <span id="modalCtaCartLabel">Agregar a mi evento</span>
         </button>
       </div>
@@ -989,7 +1169,7 @@ body.cart-open .floating-wa { bottom: 100px; transition: bottom 0.4s cubic-bezie
   <div class="cart-pills-wrap" id="cartPills"></div>
   <div class="cart-actions">
     <button class="cart-clear" onclick="clearCart()">Limpiar selección</button>
-    <button class="cart-send" onclick="sendCartWhatsApp()">Enviar solicitud <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
+    <button class="cart-send" onclick="sendCartWhatsApp()">Cotizar paquete <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
   </div>
 </div>
 
@@ -1225,18 +1405,13 @@ function renderGrid() {
           ${imgHTML}
           <div class="card-gradient"></div>
           <span class="card-badge" style="background:${cat.color}">${cat.label}</span>
-          <span class="card-price-badge">${t.price}</span>
-          <button class="card-select-btn${selectedTalents.has(t.id) ? ' selected' : ''}" onclick="toggleSelect('${t.id}', event)" aria-label="Seleccionar ${t.name}">${selectedTalents.has(t.id) ? '&#10003;' : '+'}</button>
+          <button class="card-select-btn${selectedTalents.has(t.id) ? ' selected' : ''}" onclick="toggleSelect('${t.id}', event)" aria-label="Seleccionar ${t.name}">${selectedTalents.has(t.id) ? '<svg class="check-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>' : '+'}</button>
           <div class="card-content">
             <h3 class="card-name">${t.name}</h3>
             <div class="card-info-row">
               <span class="info-item">
                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
                 ${t.duration}
-              </span>
-              <span class="info-item">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>
-                ${t.price}
               </span>
             </div>
             <div class="card-hover-cta">Ver detalles <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
@@ -1317,9 +1492,8 @@ function openModal(id) {
 
   document.getElementById('modalName').textContent = t.name;
   document.getElementById('modalDesc').textContent = t.description;
-  document.getElementById('modalPriceLarge').textContent = t.price;
 
-  const msg = encodeURIComponent(`Hola MAR Entertainment, me interesa el servicio: ${t.name}. Me gustaría recibir más información.`);
+  const msg = encodeURIComponent(`Hola MAR Entertainment, me interesa cotizar: ${t.name}. Me gustaría recibir más información y precios.`);
   document.getElementById('modalCta').href = `https://wa.me/${WA_NUMBER}?text=${msg}`;
 
   // Cart button in modal
@@ -1333,6 +1507,11 @@ function openModal(id) {
     const nowIn = selectedTalents.has(t.id);
     cartBtn.classList.toggle('in-cart', nowIn);
     cartLabel.textContent = nowIn ? 'Agregado a tu evento' : 'Agregar a mi evento';
+    // Pop animation
+    cartBtn.classList.remove('just-toggled');
+    void cartBtn.offsetWidth;
+    cartBtn.classList.add('just-toggled');
+    setTimeout(() => cartBtn.classList.remove('just-toggled'), 450);
   };
 
   modal.classList.add('open');
@@ -1365,7 +1544,12 @@ function toggleSelect(id, event) {
     if (selectedTalents.has(id)) {
       card.classList.add('selected');
       btn.classList.add('selected');
-      btn.innerHTML = '&#10003;';
+      btn.innerHTML = '<svg class="check-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>';
+      // Pop + ripple animation
+      btn.classList.remove('just-added');
+      void btn.offsetWidth;
+      btn.classList.add('just-added');
+      setTimeout(() => btn.classList.remove('just-added'), 600);
     } else {
       card.classList.remove('selected');
       btn.classList.remove('selected');
@@ -1399,6 +1583,46 @@ function clearCart() {
   updateCartBar();
 }
 
+/* ═══════════════════════════════════════════
+   SEASONS DATA & RENDER
+   ═══════════════════════════════════════════ */
+const SEASONS = [
+  { id:'navidad', name:'Navidad & Año Nuevo', months:'Dic — Ene', icon:'\u{1F384}', desc:'Galas de fin de año, cenas temáticas y shows navideños para resorts y eventos privados.', gradient:'linear-gradient(135deg, #DC2626 0%, #1a0505 60%)' },
+  { id:'sanvalentin', name:'San Valentín', months:'14 Feb', icon:'\u{2764}\u{FE0F}', desc:'Espectáculos románticos, cenas con entretenimiento en vivo y experiencias para parejas.', gradient:'linear-gradient(135deg, #EC4899 0%, #1a0812 60%)' },
+  { id:'carnaval', name:'Carnaval Dominicano', months:'Feb — Mar', icon:'\u{1F3AD}', desc:'Comparsas, Diablos Cojuelos, desfiles y shows con todo el sabor del carnaval caribeño.', gradient:'linear-gradient(135deg, #FBBF24 0%, #1a1505 60%)' },
+  { id:'superbowl', name:'Super Bowl', months:'Feb', icon:'\u{1F3C8}', desc:'Watch parties con animación, pantallas gigantes, shows de medio tiempo y DJ.', gradient:'linear-gradient(135deg, #3B82F6 0%, #060d1a 60%)' },
+  { id:'sanpatricio', name:'San Patricio', months:'17 Mar', icon:'\u{1F340}', desc:'Fiestas temáticas con música en vivo, decoración y animación para bares y resorts.', gradient:'linear-gradient(135deg, #22C55E 0%, #051a0a 60%)' },
+  { id:'semanasanta', name:'Semana Santa', months:'Mar — Abr', icon:'\u{1F305}', desc:'Pool parties, sunset sessions y entretenimiento vacacional para turistas.', gradient:'linear-gradient(135deg, #F97316 0%, #1a0d05 60%)' },
+  { id:'madres', name:'Día de las Madres', months:'Último dom. May', icon:'\u{1F490}', desc:'Brunchs con shows en vivo, celebraciones familiares y espectáculos íntimos.', gradient:'linear-gradient(135deg, #D946EF 0%, #1a0518 60%)' },
+  { id:'merengue', name:'Festival del Merengue', months:'Jul', icon:'\u{1F3B6}', desc:'Producción de shows de merengue, bandas en vivo y experiencias de baile caribeño.', gradient:'linear-gradient(135deg, #EF4444 0%, #1a0606 60%)' },
+  { id:'independencia', name:'Fiestas Patrias', months:'27 Feb', icon:'\u{1F1E9}\u{1F1F4}', desc:'Celebraciones de Independencia Dominicana con shows culturales y entretenimiento.', gradient:'linear-gradient(135deg, #2563EB 0%, #060d1a 60%)' },
+  { id:'halloween', name:'Halloween', months:'31 Oct', icon:'\u{1F383}', desc:'Fiestas de disfraces, shows de terror, performers temáticos y experiencias inmersivas.', gradient:'linear-gradient(135deg, #F97316 0%, #1a0d05 60%)' },
+  { id:'thanksgiving', name:'Thanksgiving', months:'Nov', icon:'\u{1F983}', desc:'Cenas y shows para turistas americanos con entretenimiento de primer nivel.', gradient:'linear-gradient(135deg, #92400E 0%, #1a0f05 60%)' },
+];
+
+function renderSeasons() {
+  const scroll = document.getElementById('seasonsScroll');
+  scroll.innerHTML = SEASONS.map(s => `
+    <div class="season-card" onclick="openSeasonWhatsApp('${s.id}')">
+      <div class="season-card-bg" style="background:${s.gradient}"></div>
+      <div class="season-icon">${s.icon}</div>
+      <div class="season-name">${s.name}</div>
+      <div class="season-months">${s.months}</div>
+      <div class="season-desc">${s.desc}</div>
+      <div class="season-cta">Consultar <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+    </div>
+  `).join('');
+}
+
+function openSeasonWhatsApp(seasonId) {
+  const s = SEASONS.find(x => x.id === seasonId);
+  if (!s) return;
+  const msg = encodeURIComponent(`Hola MAR Entertainment, estoy interesado en entretenimiento para ${s.name}. Me gustaría conocer las opciones disponibles y recibir una cotización.`);
+  window.open(`https://wa.me/${WA_NUMBER}?text=${msg}`, '_blank');
+}
+
+renderSeasons();
+
 function updateCartBar() {
   const bar = document.getElementById('cartBar');
   const count = selectedTalents.size;
@@ -1414,6 +1638,10 @@ function updateCartBar() {
   bar.classList.add('visible');
   document.body.classList.add('cart-open');
   countEl.textContent = count;
+  // Counter bounce
+  countEl.classList.remove('cart-count-bounce');
+  void countEl.offsetWidth;
+  countEl.classList.add('cart-count-bounce');
 
   // Build pills
   let pillsHTML = '';
@@ -1433,7 +1661,7 @@ function sendCartWhatsApp() {
   selectedTalents.forEach(id => {
     const t = talents.find(x => x.id === id);
     if (t) {
-      lines.push(`${idx}. ${t.name} (${t.price})`);
+      lines.push(`${idx}. ${t.name}`);
       idx++;
     }
   });
