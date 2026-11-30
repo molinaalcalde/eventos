@@ -1659,20 +1659,20 @@ function openModal(id) {
   const typeIcon = t.type === 'alquiler'
     ? `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L6 7h12l-6-5z"/><path d="M6 7v13a2 2 0 002 2h8a2 2 0 002-2V7"/><line x1="12" y1="7" x2="12" y2="2"/></svg>`
     : `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.59 13.41l-7.17 7.17a2 2 0 01-2.83 0L2 12V2h10l8.59 8.59a2 2 0 010 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>`;
-  document.getElementById('modalDurationBadge').innerHTML = `${typeIcon} ${typeLabel}`;
+  document.getElementById('modalTypeBadge').innerHTML = `${typeIcon} ${typeLabel}`;
 
   document.getElementById('modalName').textContent = t.name;
   document.getElementById('modalDesc').textContent = t.description;
 
   // Sizes block
+  const sizesBlock = document.getElementById('modalSizesBlock');
   const sizesWrap = document.getElementById('modalSizes');
-  if (sizesWrap) {
+  if (sizesWrap && sizesBlock) {
     const availSizes = (t.sizes && t.sizes.length > 0) ? t.sizes : ['Única'];
-    sizesWrap.innerHTML = `<div class="modal-sizes-label">Tallas disponibles</div>
-      <div class="modal-sizes-row">${availSizes.map(s =>
-        `<button class="modal-size-pill" data-size="${s}" onclick="pickSize(this, '${s}')">${s}</button>`
-      ).join('')}</div>`;
-    sizesWrap.style.display = '';
+    sizesWrap.innerHTML = availSizes.map(s =>
+      `<button class="modal-size-pill" data-size="${s}" onclick="pickSize(this, '${s}')">${s}</button>`
+    ).join('');
+    sizesBlock.style.display = '';
   }
 
   // WhatsApp CTA
@@ -1701,14 +1701,14 @@ function openModal(id) {
   if (relatedWrap) {
     const related = items.filter(x => x.category === t.category && x.id !== t.id).slice(0, 3);
     if (related.length > 0) {
-      relatedWrap.innerHTML = `<div class="modal-related-title">También te puede interesar</div>
+      relatedWrap.innerHTML = `<div class="modal-related-label">También te puede interesar</div>
         <div class="modal-related-grid">${related.map(r => {
           const rCat = CATEGORIES[r.category] || { label: r.category, color: '#FA257E' };
           const rSvg = CATEGORY_SVGS[r.category] || '';
           const rGradient = getCategoryGradient(r.category);
           return `<div class="modal-related-card" onclick="closeModal(); setTimeout(() => openModal('${r.id}'), 300);">
-            <div class="modal-related-visual" style="background:${rGradient}">
-              <div class="modal-related-icon" style="color:${rCat.color}">${rSvg}</div>
+            <div class="modal-related-ph" style="background:${rGradient};display:flex;align-items:center;justify-content:center;">
+              <div style="width:40px;height:40px;opacity:0.15;color:${rCat.color}">${rSvg}</div>
             </div>
             <div class="modal-related-name">${r.name}</div>
           </div>`;
